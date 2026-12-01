@@ -1,0 +1,32 @@
+#!name = Google 重定向与 AI 模式
+#!desc = 将 g.cn、google.cn、google.com.hk 重定向至 Google 主站，并支持一键开启搜索 AI 模式 (udm=50)
+#!author = WilsonBryanz
+#!homepage = https://github.com
+#!icon = https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Google.png
+#!raw-url=https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/GoogleRedirectAIMode/GoogleRedirectAIMode.lpx
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-01
+#!tag = 搜索,重定向,AI
+#!type = normal
+
+[Argument]
+ai_mode = switch,true,type=boolean,tag=默认进入 AI 模式,desc=开启后，访问 Google 主页或进行普通网页搜索时自动附加 udm=50 进入 Google AI 模式
+
+[Rewrite]
+# 1. 开启 AI 模式：地区域名主页 -> Google AI 模式入口
+request if ${ai_mode} == true && ${url} ~= /^https?:\/\/(www\.)?(g|google)\.cn\/?$/ then redirect(302, "https://google.com")
+request if ${ai_mode} == true && ${url} ~= /^https?:\/\/(www\.)?google\.com\.hk\/?$/ then redirect(302, "https://google.com")
+
+# 2. 开启 AI 模式：地区域名搜索请求 -> 保留原参数并强制附加 udm=50
+request if ${ai_mode} == true && ${url} ~= /^https?:\/\/(www\.)?(g|google)\.cn\/search\?(.*)$/ as q then redirect(302, "https://google.com&${q.3}")
+request if ${ai_mode} == true && ${url} ~= /^https?:\/\/(www\.)?google\.com\.hk\/search\?(.*)$/ as q then redirect(302, "https://google.com&${q.3}")
+
+# 3. 开启 AI 模式：拦截 ://google.com 普通搜索（无 udm 参数时），自动进入 AI 模式
+request if ${ai_mode} == true && ${url} ~= /^https?:\/\/www\.google\.com\/search\?(?!.*udm=)(.*)$/ as q then redirect(302, "https://google.com&${q.1}")
+
+# 4. 关闭 AI 模式：仅将地区域名重定向至 Google.com 主站，保留原有路径与参数
+request if ${ai_mode} == false && ${url} ~= /^https?:\/\/(www\.)?(g|google)\.cn(\/.*)?$/ as q then redirect(302, "https://://google.com${q.3}")
+request if ${ai_mode} == false && ${url} ~= /^https?:\/\/(www\.)?google\.com\.hk(\/.*)?$/ as q then redirect(302, "https://://google.com${q.3}")
+
+[Mitm]
+hostname = g.cn, *.g.cn, google.cn, *.google.cn, *.google.com.hk, ://google.com
