@@ -4,8 +4,9 @@
 
 ## 📲 快速安装
 
-* **Loon 一键安装**：[点击直接导入 Loon](loon://import?plugin=https%3A%2F%://githubusercontent.com%2FWilsonBryanz%2Fscripts%2Fmain%2FLoon%2FGoogleRedirectAIMode%2FGoogleRedirectAIMode.lpx)
-* **插件订阅链接**：
+* **Loon 一键安装**：[点击直接导入 Loon]([https://nsloon.com](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FWilsonBryanz%2Fscripts%2Frefs%2Fheads%2Fmain%2FLoon%2FGoogleRedirectAIMode%2FGoogleRedirectAIMode.lpx
+))
+* **插件订阅链接**（点击代码块右上角图标一键复制）：
   ```text
   [https://githubusercontent.com](https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/GoogleRedirectAIMode/GoogleRedirectAIMode.lpx)
   ```
@@ -27,8 +28,8 @@
 ## 🚀 配置步骤
 
 ### 1. 导入插件
-* 在 iOS Safari 中点击上方的 **「点击直接导入 Loon」** 链接，自动唤起 Loon 安装；
-* 或复制 **插件订阅链接**，打开 **Loon -> 插件 -> 右上角 `+`** 粘贴安装。
+* 在 iOS Safari 中点击上方的 **「点击直接导入 Loon」** 链接，通过网页中转自动唤起 Loon 安装；
+* 或复制上方 **插件订阅链接**，打开 **Loon -> 插件 -> 右上角 `+`** 粘贴链接并保存。
 
 ### 2. 开启 MitM（必选）
 由于需要拦截并修改 HTTPS 搜索请求，必须开启 MitM：
