@@ -2,6 +2,14 @@
 
 基于 Loon `3.5.1+` 新版声明式 Rewrite 语法编写的轻量插件，用于将地区版 Google 域名自动重定向至主站 `://google.com`，并支持通过插件开关一键切换 **Google 搜索 AI 模式 (`udm=50`)**。
 
+## 📲 快速安装
+
+* **Loon 一键安装**：[点击直接导入 Loon](loon://import?plugin=https%3A%2F%://githubusercontent.com%2FWilsonBryanz%2Fscripts%2Fmain%2FLoon%2FGoogleRedirectAIMode%2FGoogleRedirectAIMode.lpx)
+* **插件订阅链接**：
+  ```text
+  https://githubusercontent.com
+  ```
+
 ## ✨ 功能特性
 
 * **地区域名重定向**：自动将 `g.cn`、`google.cn`、`google.com.hk` 的访问与搜索请求跳转至 `://google.com`。
@@ -16,11 +24,11 @@
   * 需自行配置好 Google 相关分流策略。
   * 若启用 **AI 模式**，所使用的代理节点需位于 Google AI Mode 支持的地区（如美国等），且建议使用个人 Google 账号登录。
 
-## 🚀 安装与配置步骤
+## 🚀 配置步骤
 
 ### 1. 导入插件
-* **方式一（本地导入）**：将 `GoogleRedirectAIMode.lpx` 保存到手机「文件」App 中，打开 **Loon -> 插件 -> 右上角 `+` -> 本地导入** 选择该文件。
-* **方式二（远程订阅）**：将 `GoogleRedirectAIMode.lpx` 上传至你的 GitHub 仓库后，复制 Raw 链接，在 **Loon -> 插件 -> 右上角 `+`** 中粘贴链接安装。
+* 在 iOS Safari 中点击上方的 **「点击直接导入 Loon」** 链接，自动唤起 Loon 安装；
+* 或复制 **插件订阅链接**，打开 **Loon -> 插件 -> 右上角 `+`** 粘贴安装。
 
 ### 2. 开启 MitM（必选）
 由于需要拦截并修改 HTTPS 搜索请求，必须开启 MitM：
