@@ -4,11 +4,10 @@
 
 ## 📲 快速安装
 
-* **Loon 一键安装**：[点击直接导入 Loon]([https://nsloon.com](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FWilsonBryanz%2Fscripts%2Frefs%2Fheads%2Fmain%2FLoon%2FGoogleRedirectAIMode%2FGoogleRedirectAIMode.lpx
-))
+* **Loon 一键安装**：[点击直接导入 Loon]([https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FWilsonBryanz%2Fscripts%2Frefs%2Fheads%2Fmain%2FLoon%2FGoogleRedirectAIMode%2FGoogleRedirectAIMode.lpx]）
 * **插件订阅链接**（点击代码块右上角图标一键复制）：
   ```text
-  [https://githubusercontent.com](https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/GoogleRedirectAIMode/GoogleRedirectAIMode.lpx)
+  https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/GoogleRedirectAIMode/GoogleRedirectAIMode.lpx
   ```
 
 ## ✨ 功能特性
