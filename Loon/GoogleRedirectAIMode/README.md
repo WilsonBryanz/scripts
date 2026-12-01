@@ -4,10 +4,10 @@
 
 ## 📲 快速安装
 
-* **Loon 一键安装**：[点击直接导入 Loon](loon://import?plugin=https%3A%2F%://githubusercontent.com%2FWilsonBryanz%2Fscripts%2Fmain%2FLoon%2FGoogleRedirectAIMode%2FGoogleRedirectAIMode.lpx)
+* **Loon 一键安装**：[点击直接导入 Loon] (loon://import?plugin=https%3A%2F%://githubusercontent.com%2FWilsonBryanz%2Fscripts%2Fmain%2FLoon%2FGoogleRedirectAIMode%2FGoogleRedirectAIMode.lpx)
 * **插件订阅链接**：
   ```text
-  https://githubusercontent.com
+  [https://githubusercontent.com](https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/GoogleRedirectAIMode/GoogleRedirectAIMode.lpx)
   ```
 
 ## ✨ 功能特性
