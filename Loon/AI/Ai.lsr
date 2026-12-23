@@ -76,8 +76,40 @@ DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,fbcdn.net
 
 # > Notebooklm
-DOMAIN-SUFFIX,notebooklm.google.com
+# Gemini 核心域名
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,ai.google.dev
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+DOMAIN-KEYWORD,colab
+DOMAIN-KEYWORD,developerprofiles
+
+# NotebookLM (Gemini Notebook) 前端入口
 DOMAIN-SUFFIX,notebooklm.google
+DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,notebook.google
+DOMAIN-SUFFIX,notebook.google.com
+
+# NotebookLM 后端 API（漏了会前端代理、后端直连，转圈/被拒）
+DOMAIN-SUFFIX,notebooklm-pa.googleapis.com
+DOMAIN-SUFFIX,tailwind-pa.googleapis.com
+DOMAIN-SUFFIX,notebook.googleapis.com
+DOMAIN-SUFFIX,labs.google
+
+# 账号与静态资源（可选：登录循环/白屏时启用）
+#DOMAIN-SUFFIX,accounts.google.com
+#DOMAIN-SUFFIX,oauth2.googleapis.com
+#DOMAIN-SUFFIX,gstatic.com
+#DOMAIN-SUFFIX,googleusercontent.com
+
+# Drive/Docs 拉源（可选：添加来源失败时启用）
+#DOMAIN-SUFFIX,drive.google.com
+#DOMAIN-SUFFIX,docs.google.com
+#DOMAIN-SUFFIX,storage.googleapis.com
 
 # > Microsoft Copilot
 DOMAIN,api.msn.com
