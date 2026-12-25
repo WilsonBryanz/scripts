@@ -16,11 +16,7 @@ AI 服务域名规则集，Loon `.lsr` 规则订阅格式。订阅后绑定到�
 https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/AI/Ai.lsr
 ```
 
-在 Loon「配置 → 规则订阅」中添加，策略选择你的 AI 策略组（如 ChatGPT 组）。订阅图标可在订阅设置中填 `img-url`：
-
-```
-https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ChatGPT.png
-```
+在 Loon「配置 → 规则订阅」中添加，策略选择你的 AI 策略组（如 ChatGPT 组）。
 
 ## QUIC 精准阻断
 
