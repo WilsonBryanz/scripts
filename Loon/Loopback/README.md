@@ -16,6 +16,8 @@ https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Loop
 
 启用插件后**重连一次 Loon VPN**，使 `10.7.0.1/32` 进入 TUN 并反射回本机。
 
+> ⚠️ **Loon 3.5.4（2026-12）已在底层移除 IP Rewrite 回环功能**（规避 App Store 下架审查），该版本起本插件无效，无法通过配置恢复。仍在 3.5.3 及更早版本且依赖回环的，不要升级。已升级的请改用 iPadn 内置回环 / LocalDevVPN 等替代方案。
+
 ## 要求
 
 - Loon 3.5.3 (Build 1007) 或以上（`include-tun` 与 `[IP Rewrite]` 均为该版本新增）
@@ -44,4 +46,5 @@ include-tun = 10.7.0.1/32
 
 ## 更新日志
 
+- 2026-12-26：确认 Loon 3.5.4 已移除 IP Rewrite，本插件在该版本起失效
 - 2026-12-26：留存原版插件内容（去除仅对镜像 URL 有效的 `#!source` 校验行），新增本说明
