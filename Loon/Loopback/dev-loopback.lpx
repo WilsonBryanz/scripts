@@ -5,7 +5,7 @@
 #!raw-url = https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Loopback/dev-loopback.lpx
 #!loon_version = 3.5.3(1007)
 #!date = 2026-12-26
-#!tag = 回环,开发,iPadn
+#!tag = 本地回环,开发
 #!type = normal
 
 [General]
