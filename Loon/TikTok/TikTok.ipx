@@ -1,8 +1,13 @@
-#!name=TikTok 终极路由分流
-#!desc=集成 QUIC 阻断与全量纯净分流，无 MITM，官方版 TikTok 直接可用。请将 PROXY 绑定到 TikTok 策略组。节点联动换区见同目录 TikTok_Switcher.ipx 伴随插件（仅第三方/解密 IPA 版开启）。
-#!icon=https://raw.githubusercontent.com/chxm1023/Script_X/main/icon/TikTok.png
-#!raw-url=https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikTok/TikTok.ipx
-#!author=WilsonBryanz
+#!name = TikTok 终极路由分流
+#!desc = 集成 QUIC 阻断与全量纯净分流，无 MITM，官方版 TikTok 直接可用。请将 PROXY 绑定到 TikTok 策略组。节点联动换区见同目录 TikTok_Switcher.ipx 伴随插件（仅第三方/解密 IPA 版开启）。
+#!author = WilsonBryanz
+#!homepage = https://github.com/WilsonBryanz/scripts/tree/main/Loon/TikTok
+#!icon = https://raw.githubusercontent.com/chxm1023/Script_X/main/icon/TikTok.png
+#!raw-url = https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikTok/TikTok.ipx
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-26
+#!tag = TikTok,分流,QUIC
+#!type = normal
 
 [Rule]
 # 👇--- 1. 精准阻断 TikTok QUIC (仅拦截 UDP 443 强制回落 TCP，不伤 DNS 与国内抖音) ---
