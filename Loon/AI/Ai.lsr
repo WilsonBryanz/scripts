@@ -1,6 +1,6 @@
 # NAME: Ai Rules (Loon LSR 专版)
 # AUTHOR: SRE 优化重构
-# UPDATED: 2026-10-01
+# UPDATED: 2026-12-25
 
 # > Ai general rules
 DOMAIN,api.statsig.com
@@ -97,6 +97,7 @@ DOMAIN-SUFFIX,notebook.google.com
 # NotebookLM 后端 API（漏了会前端代理、后端直连，转圈/被拒）
 DOMAIN-SUFFIX,notebooklm-pa.googleapis.com
 DOMAIN-SUFFIX,tailwind-pa.googleapis.com
+DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
 DOMAIN-SUFFIX,notebook.googleapis.com
 DOMAIN-SUFFIX,labs.google
 
