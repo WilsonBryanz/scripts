@@ -1,12 +1,13 @@
 #!name = 本机开发服务回环
-#!desc = 10.7.0.1 本机回环通道，供 iPadn 原生安装等本机开发服务使用（需 Loon 3.5.3 Build 1007+）。启用后重连 VPN 生效。
-#!author = WilsonBryanz
-#!homepage = https://github.com/WilsonBryanz/scripts/tree/main/Loon/Loopback
-#!raw-url = https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Loopback/dev-loopback.lpx
+#!desc = 通过 include-tun 让指定 IPv4 网段进入 Loon TUN，打通本机开发服务的回环连接。
+#!author = bb
+#!homepage = https://github.com/TomCatXue/MyCookieCenter
+#!icon = https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/refs/heads/main/icons/dev_loopback.png
 #!loon_version = 3.5.3(1007)
-#!date = 2026-12-26
-#!tag = 本地回环,开发
 #!type = normal
+#!version = 1.0.0
+#!date = 2026-12-15 14:30
+#!tag = 本机回环, 开发服务
 
 [General]
 ipv6-vif = off
