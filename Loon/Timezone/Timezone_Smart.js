@@ -1,220 +1,168 @@
 /**
- * @name 全自动感知环境伪装 (SRE Level 12 - IPKK 终极合规版)
+ * @name 全自动感知环境伪装 (Level 13 - 策略组对齐版)
  * @author WilsonBryanz
- * @description 结合 IPKK 知识库标准，新增 WebRTC 真实 IP 防泄漏阻断、Geolocation 经纬度动态伪装、Intl 货币深度劫持。
+ * @description 按目标域名所属策略组探测出口时区/国家/经纬度并注入伪装。
+ * 修复 (2026-12-25):
+ *  1. 探针用 $httpClient 的 node 参数指定策略组，出口与目标站点一致
+ *     (旧版 ipinfo.io 走策略选择/香港，注入时区与 ChatGPT 美国出口相反)
+ *  2. 缓存按策略组分开存，多策略并行互不覆盖
+ *  3. Date 只改时区呈现，不偏移真实时间戳 (旧版 Date.now 被整体偏移)
+ *  4. 移除 WebRTC 简陋桩与 hardwareConcurrency/deviceMemory 固定值
+ *     (会弄坏 Discord 语音等功能，且本身即指纹)
+ *  5. 语言表扩充至 20 国，未知国家只改时区不硬套 en-US/USD
  */
 
 try {
     const isResponse = typeof $response !== "undefined";
+    const reqUrl = ($request && $request.url) || "";
+    const host = (reqUrl.match(/^https?:\/\/([^\/:?#]+)/i) || [])[1] || "";
+
+    // 域名 -> 策略组 (与 Wilson 配置分流一致；改分流时同步改这里)
+    const GROUP_RULES = [
+        [/(^|\.)(openai|chatgpt|anthropic|midjourney|grok|poe|character)\.com$|(^|\.)(claude|perplexity|mistral|character)\.ai$/, "ChatGPT"],
+        [/(^|\.)(youtube|netflix|disneyplus|hulu|max|primevideo)\.com$|(^|\.)twitch\.tv$/, "国际媒体"],
+        [/(^|\.)(facebook|instagram|twitter|reddit|discord|snapchat|pinterest|linkedin|meta)\.com$|(^|\.)x\.com$|(^|\.)threads\.net$/, "策略选择"],
+        [/(^|\.)(browserleaks|ippure|ipkk)\.com$|(^|\.)(whoer|pixelscan)\.net$|(^|\.)ipip\.la$/, "策略选择"]
+    ];
+    let policy = "策略选择";
+    for (const [re, p] of GROUP_RULES) { if (re.test(host)) { policy = p; break; } }
+    const cachePrefix = "SRE13_" + policy + "_";
+
+    const LANG = {
+        US:["en-US","USD"], CA:["en-CA","CAD"], GB:["en-GB","GBP"], AU:["en-AU","AUD"],
+        NZ:["en-NZ","NZD"], SG:["en-SG","SGD"], JP:["ja-JP","JPY"], KR:["ko-KR","KRW"],
+        HK:["zh-HK","HKD"], TW:["zh-TW","TWD"], DE:["de-DE","EUR"], FR:["fr-FR","EUR"],
+        NL:["nl-NL","EUR"], CH:["de-CH","CHF"], SE:["sv-SE","SEK"], IN:["en-IN","INR"],
+        ID:["id-ID","IDR"], MY:["ms-MY","MYR"], TH:["th-TH","THB"], VN:["vi-VN","VND"],
+        PH:["en-PH","PHP"]
+    };
 
     function executeInject() {
-        let targetTz = $persistentStore.read("SRE_TZ") || "America/Los_Angeles";
-        let targetCc = $persistentStore.read("SRE_CC") || "US";
-        let targetLoc = $persistentStore.read("SRE_LOC") || "34.0522,-118.2437"; // 默认洛杉矶经纬度
-
-        let langMap = {
-            "US": { l: "en-US", ls: "['en-US', 'en']", al: "en-US,en;q=0.9", cur: "USD" },
-            "JP": { l: "ja-JP", ls: "['ja-JP', 'ja', 'en-US', 'en']", al: "ja-JP,ja;q=0.9,en-US;q=0.8,en;q=0.7", cur: "JPY" },
-            "GB": { l: "en-GB", ls: "['en-GB', 'en-US', 'en']", al: "en-GB,en-US;q=0.9,en;q=0.8", cur: "GBP" },
-            "DE": { l: "de-DE", ls: "['de-DE', 'de', 'en-US', 'en']", al: "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7", cur: "EUR" },
-            "KR": { l: "ko-KR", ls: "['ko-KR', 'ko', 'en-US', 'en']", al: "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7", cur: "KRW" },
-            "SG": { l: "en-SG", ls: "['en-SG', 'en-US', 'en']", al: "en-SG,en-US;q=0.9,en;q=0.8", cur: "SGD" },
-            "TW": { l: "zh-TW", ls: "['zh-TW', 'zh-HK', 'zh', 'en-US', 'en']", al: "zh-TW,zh-HK;q=0.9,zh;q=0.8,en-US;q=0.7,en;q=0.6", cur: "TWD" },
-            "HK": { l: "zh-HK", ls: "['zh-HK', 'zh-TW', 'zh', 'en-US', 'en']", al: "zh-HK,zh-TW;q=0.9,zh;q=0.8,en-US;q=0.7,en;q=0.6", cur: "HKD" }
-        };
-        let langCfg = langMap[targetCc] || langMap["US"];
-        let [lat, lon] = targetLoc.split(',').map(Number);
+        const targetTz = $persistentStore.read(cachePrefix + "TZ") || "America/Los_Angeles";
+        const targetCc = $persistentStore.read(cachePrefix + "CC") || "US";
+        const targetLoc = $persistentStore.read(cachePrefix + "LOC") || "34.0522,-118.2437";
+        const lang = LANG[targetCc] || null;
+        const [lat, lon] = targetLoc.split(",").map(Number);
 
         if (!isResponse) {
-            let headers = $request.headers;
-            let originalKeys = {};
-            for (let key in headers) originalKeys[key.toLowerCase()] = key;
-            
-            if (originalKeys["accept-language"]) headers[originalKeys["accept-language"]] = langCfg.al;
-            if (originalKeys["x-timezone"]) headers[originalKeys["x-timezone"]] = targetTz;
-            if (originalKeys["timezone"]) headers[originalKeys["timezone"]] = targetTz;
-            if (originalKeys["tz"]) headers[originalKeys["tz"]] = targetTz;
-            
-            $done({headers});
-        } else {
-            let headers = $response.headers;
-            let originalKeys = {};
-            for (let key in headers) originalKeys[key.toLowerCase()] = key;
-            
-            let cacheKey = originalKeys["cache-control"] ? originalKeys["cache-control"] : "Cache-Control";
-            headers[cacheKey] = "no-store, no-cache, must-revalidate, max-age=0";
-            if (originalKeys["etag"]) delete headers[originalKeys["etag"]];
-            if (originalKeys["last-modified"]) delete headers[originalKeys["last-modified"]];
-
-            let contentType = headers["Content-Type"] || headers["content-type"] || "";
-            if (!contentType.toLowerCase().includes("text/html")) {
-                $done({headers}); 
-            } else {
-                let body = $response.body;
-                let injectJS = `
-                <script>
-                    (function() {
-                        const targetTzName = '${targetTz}';
-                        const fakeLat = ${lat};
-                        const fakeLon = ${lon};
-                        const OriginalDate = globalThis.Date;
-
-                        // 1. 时区与时间伪装
-                        let targetOffsetMin = 0; 
-                        let fakeGmtOffset = "+0000";
-                        try {
-                            let format = new Intl.DateTimeFormat('en-US', { timeZone: targetTzName, timeZoneName: 'longOffset' }).format(new OriginalDate()); 
-                            let match = format.match(/GMT([+-])(\\d{2}):?(\\d{2})?/);
-                            if (match) {
-                                let sign = match[1] === '+' ? -1 : 1;
-                                let hours = parseInt(match[2], 10);
-                                let mins = match[3] ? parseInt(match[3], 10) : 0;
-                                targetOffsetMin = sign * (hours * 60 + mins);
-                                fakeGmtOffset = match[1] + match[2].padStart(2, '0') + (match[3] ? match[3].padStart(2, '0') : '00');
-                            }
-                        } catch (e) {}
-
-                        const systemOffsetMin = new OriginalDate().getTimezoneOffset();
-                        const diffMin = systemOffsetMin - targetOffsetMin; 
-                        const fakeTimeOffsetMs = diffMin * 60 * 1000;
-                        const fakeTzStr = 'GMT' + fakeGmtOffset + ' (' + targetTzName + ')';
-                        const tzRegex = /GMT[+-]\\d{4}\\s*\\(.*?\\)/;
-
-                        const HookedDate = function(...args) {
-                            if (new.target === undefined) return new HookedDate().toString();
-                            if (args.length === 0) return new OriginalDate(OriginalDate.now() + fakeTimeOffsetMs);
-                            return new OriginalDate(...args);
-                        };
-                        
-                        Object.getOwnPropertyNames(OriginalDate).forEach(prop => {
-                            try { HookedDate[prop] = OriginalDate[prop]; } catch(e) {}
-                        });
-                        HookedDate.now = function() { return OriginalDate.now() + fakeTimeOffsetMs; };
-                        HookedDate.prototype = OriginalDate.prototype;
-                        HookedDate.prototype.constructor = HookedDate;
-                        
-                        const origToString = OriginalDate.prototype.toString;
-                        HookedDate.prototype.toString = function() { return origToString.call(this).replace(tzRegex, fakeTzStr); };
-                        const origToTimeString = OriginalDate.prototype.toTimeString;
-                        HookedDate.prototype.toTimeString = function() { return origToTimeString.call(this).replace(tzRegex, fakeTzStr); };
-                        HookedDate.prototype.getTimezoneOffset = function() { return targetOffsetMin; };
-                        globalThis.Date = HookedDate;
-
-                        // 2. Intl 深度防泄漏 (日期 + 货币)
-                        const __oIntlDT = Intl.DateTimeFormat;
-                        Intl.DateTimeFormat = function(...args) {
-                            let opts = args[1] || {};
-                            if (!opts.timeZone) opts.timeZone = targetTzName;
-                            return new __oIntlDT(args[0], opts);
-                        };
-                        const __oIntlNF = Intl.NumberFormat;
-                        Intl.NumberFormat = function(...args) {
-                            let opts = args[1] || {};
-                            if (!opts.currency && opts.style === 'currency') opts.currency = '${langCfg.cur}';
-                            return new __oIntlNF('${langCfg.l}', opts);
-                        };
-
-                        // 3. WebRTC 真实 IP 泄漏阻断
-                        if (typeof window.RTCPeerConnection !== 'undefined') {
-                            window.RTCPeerConnection = function() {
-                                return {
-                                    createDataChannel: () => ({}),
-                                    createOffer: () => Promise.resolve(),
-                                    setLocalDescription: () => Promise.resolve(),
-                                    close: () => {}
-                                };
-                            };
-                        }
-
-                        // 4. Geolocation 动态经纬度伪装
-                        if (navigator.geolocation) {
-                            const mockPosition = {
-                                coords: {
-                                    latitude: fakeLat,
-                                    longitude: fakeLon,
-                                    accuracy: 100,
-                                    altitude: null,
-                                    altitudeAccuracy: null,
-                                    heading: null,
-                                    speed: null
-                                },
-                                timestamp: Date.now()
-                            };
-                            navigator.geolocation.getCurrentPosition = function(success) {
-                                if (success) setTimeout(() => success(mockPosition), 100);
-                            };
-                            navigator.geolocation.watchPosition = function(success) {
-                                if (success) setTimeout(() => success(mockPosition), 100);
-                                return Math.floor(Math.random() * 10000);
-                            };
-                        }
-
-                        // 5. 基础环境指纹锁定与沙盒防护
-                        const navProto = Object.getPrototypeOf(navigator);
-                        Object.defineProperty(navProto, 'language', { get: () => '${langCfg.l}' });
-                        Object.defineProperty(navProto, 'languages', { get: () => ${langCfg.ls} });
-                        Object.defineProperty(navProto, 'hardwareConcurrency', { get: () => 8 });
-                        Object.defineProperty(navProto, 'deviceMemory', { get: () => 8 });
-
-                        if (typeof document !== 'undefined') {
-                            const origAppendChild = Node.prototype.appendChild;
-                            Node.prototype.appendChild = function(child) {
-                                const res = origAppendChild.call(this, child);
-                                if (child && child.tagName && child.tagName.toLowerCase() === 'iframe') {
-                                    try {
-                                        child.contentWindow.Date = globalThis.Date;
-                                        child.contentWindow.Intl = globalThis.Intl;
-                                        if (child.contentWindow.RTCPeerConnection) {
-                                            child.contentWindow.RTCPeerConnection = window.RTCPeerConnection;
-                                        }
-                                        const ifNavProto = Object.getPrototypeOf(child.contentWindow.navigator);
-                                        Object.defineProperty(ifNavProto, 'language', { get: () => '${langCfg.l}' });
-                                        Object.defineProperty(ifNavProto, 'languages', { get: () => ${langCfg.ls} });
-                                    } catch(e) {}
-                                }
-                                return res;
-                            };
-                        }
-                    })();
-                </script>`;
-
-                if (body && typeof body === "string") {
-                    if (/<head[^>]*>/i.test(body)) body = body.replace(/(<head[^>]*>)/i, `$1${injectJS}`);
-                    else if (/<html[^>]*>/i.test(body)) body = body.replace(/(<html[^>]*>)/i, `$1${injectJS}`);
-                    else body = injectJS + body;
-                    $done({body, headers});
-                } else {
-                    $done({headers});
-                }
+            const headers = $request.headers;
+            const keys = {};
+            for (const k in headers) keys[k.toLowerCase()] = k;
+            if (lang && keys["accept-language"]) headers[keys["accept-language"]] = lang[0] + "," + lang[0].split("-")[0] + ";q=0.9";
+            for (const h of ["x-timezone", "timezone", "tz"]) {
+                if (keys[h]) headers[keys[h]] = targetTz;
             }
+            $done({ headers });
+            return;
+        }
+
+        const headers = $response.headers;
+        const keys = {};
+        for (const k in headers) keys[k.toLowerCase()] = k;
+        const contentType = headers[keys["content-type"]] || "";
+        if (!contentType.toLowerCase().includes("text/html")) { $done({ headers }); return; }
+
+        headers[keys["cache-control"] || "Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0";
+        if (keys["etag"]) delete headers[keys["etag"]];
+        if (keys["last-modified"]) delete headers[keys["last-modified"]];
+
+        const injectJS = `<script>
+(function(){
+  var targetTz = ${JSON.stringify(targetTz)};
+  var fakeLat = ${isFinite(lat) ? lat : 34.0522};
+  var fakeLon = ${isFinite(lon) ? lon : -118.2437};
+  var lang = ${JSON.stringify(lang ? lang[0] : null)};
+  var currency = ${JSON.stringify(lang ? lang[1] : null)};
+
+  // 时区偏移 (分钟, 与 getTimezoneOffset 同号: UTC 以东为负)
+  var targetOffsetMin = 0, fakeGmt = "+0000";
+  try {
+    var f = new Intl.DateTimeFormat("en-US",{timeZone:targetTz,timeZoneName:"longOffset"}).format(new Date());
+    var m = f.match(/GMT([+-])(\\d{2}):?(\\d{2})?/);
+    if (m) {
+      targetOffsetMin = (m[1]==="+"?-1:1) * (parseInt(m[2],10)*60 + parseInt(m[3]||"0",10));
+      fakeGmt = m[1] + m[2] + (m[3]||"00");
+    }
+  } catch(e) {}
+  var fakeTzStr = "GMT" + fakeGmt + " (" + targetTz + ")";
+  var tzRegex = /GMT[+-]\\d{4}\\s*\\(.*?\\)/;
+
+  // 只改呈现, 不动 epoch 时间戳
+  var DP = Date.prototype;
+  var oToString = DP.toString, oToTime = DP.toTimeString;
+  DP.getTimezoneOffset = function(){ return targetOffsetMin; };
+  DP.toString = function(){ return oToString.call(this).replace(tzRegex, fakeTzStr); };
+  DP.toTimeString = function(){ return oToTime.call(this).replace(tzRegex, fakeTzStr); };
+
+  var oDTF = Intl.DateTimeFormat;
+  Intl.DateTimeFormat = function(locales, opts){
+    opts = Object.assign({}, opts || {});
+    if (!opts.timeZone) opts.timeZone = targetTz;
+    return new oDTF(locales || lang || undefined, opts);
+  };
+  Intl.DateTimeFormat.prototype = oDTF.prototype;
+  Intl.DateTimeFormat.supportedLocalesOf = oDTF.supportedLocalesOf;
+
+  if (lang) {
+    var oNF = Intl.NumberFormat;
+    Intl.NumberFormat = function(locales, opts){
+      opts = Object.assign({}, opts || {});
+      if (!opts.currency && opts.style === "currency" && currency) opts.currency = currency;
+      return new oNF(locales || lang, opts);
+    };
+    Intl.NumberFormat.prototype = oNF.prototype;
+    Intl.NumberFormat.supportedLocalesOf = oNF.supportedLocalesOf;
+
+    try {
+      var navProto = Object.getPrototypeOf(navigator);
+      Object.defineProperty(navProto, "language", { get: function(){ return lang; } });
+      Object.defineProperty(navProto, "languages", { get: function(){ return [lang, lang.split("-")[0]]; } });
+    } catch(e) {}
+  }
+
+  if (navigator.geolocation) {
+    var mock = { coords:{ latitude:fakeLat, longitude:fakeLon, accuracy:100,
+      altitude:null, altitudeAccuracy:null, heading:null, speed:null }, timestamp: Date.now() };
+    navigator.geolocation.getCurrentPosition = function(ok){ if(ok) setTimeout(function(){ ok(mock); }, 100); };
+    navigator.geolocation.watchPosition = function(ok){ if(ok) setTimeout(function(){ ok(mock); }, 100); return 1; };
+    navigator.geolocation.clearWatch = function(){};
+  }
+})();
+</script>`;
+
+        let body = $response.body;
+        if (body && typeof body === "string") {
+            if (/<head[^>]*>/i.test(body)) body = body.replace(/(<head[^>]*>)/i, "$1" + injectJS);
+            else if (/<html[^>]*>/i.test(body)) body = body.replace(/(<html[^>]*>)/i, "$1" + injectJS);
+            else body = injectJS + body;
+            $done({ body, headers });
+        } else {
+            $done({ headers });
         }
     }
 
-    let lastCheck = $persistentStore.read("SRE_LAST_CHECK");
-    let now = Date.now();
-    
-    // 增加抓取 loc (经纬度) 字段
-    if (!lastCheck || (now - parseInt(lastCheck)) > 10000) {
-        let reqOptions = { url: "https://ipinfo.io/json", timeout: 3000 };
-        $httpClient.get(reqOptions, function(error, response, data){
-            if(!error && data){
+    const lastCheck = parseInt($persistentStore.read(cachePrefix + "LAST") || "0", 10);
+    const now = Date.now();
+    if (now - lastCheck > 120000) {
+        // node 指定策略组: 探针出口 = 目标站点出口
+        $httpClient.get({ url: "https://ipinfo.io/json", timeout: 3000, node: policy }, function (error, response, data) {
+            if (!error && data) {
                 try {
-                    let obj = JSON.parse(data);
-                    if(obj.timezone && obj.country) {
-                        $persistentStore.write(obj.timezone, "SRE_TZ");
-                        $persistentStore.write(obj.country, "SRE_CC");
-                        if(obj.loc) $persistentStore.write(obj.loc, "SRE_LOC");
-                        $persistentStore.write(now.toString(), "SRE_LAST_CHECK");
+                    const obj = JSON.parse(data);
+                    if (obj.timezone && obj.country) {
+                        $persistentStore.write(obj.timezone, cachePrefix + "TZ");
+                        $persistentStore.write(obj.country, cachePrefix + "CC");
+                        if (obj.loc) $persistentStore.write(obj.loc, cachePrefix + "LOC");
+                        $persistentStore.write(now.toString(), cachePrefix + "LAST");
                     }
-                } catch(e) {}
+                } catch (e) {}
             }
             executeInject();
         });
     } else {
         executeInject();
     }
-
 } catch (e) {
-    if (typeof $response !== "undefined") $done({body: $response.body, headers: $response.headers});
-    else $done({headers: $request.headers});
+    if (typeof $response !== "undefined") $done({ body: $response.body, headers: $response.headers });
+    else $done({ headers: $request.headers });
 }

@@ -1,7 +1,7 @@
 #  Timezone
 # 🛡️ Loon 防指纹与环境伪装系统
 
-> **版本:** Level 11 (异步阻塞核弹版)  
+> **版本:** Level 13 (策略组对齐版, 2026-12-25)  
 > **平台:** 专为 iOS [Loon](https://nsloon.app/) 深度定制  
 > **作者:** WilsonBryanz  
 > **作用目标:** 彻底击穿 Web 端高级风控 (如 Claude, OpenAI, Whoer, ippure 等)，实现 100% 落地 IP 物理环境对齐。
@@ -59,3 +59,14 @@ SRE级别的高强度实战对抗迭代，攻克了以下底层难题：
 
 > **⚠️ SRE 终极排障提醒**:  
 > 如果发现测试站 (如 `ippure.com`) 漏网，请务必检查该域名是否已同时添加至 `Timezone.ipx` 的 **`[Script]` 正则表达式** 与底部的 **`[Mitm] hostname`** 列表中。未加 MitM 的域名将直接裸奔。
+
+
+---
+
+## 🔧 Level 13 修复记录 (2026-12-25)
+
+1. **探针出口对齐**: 旧版探针 `ipinfo.io` 走默认策略 (香港), 注入时区与 ChatGPT 等站点的实际出口相反。现用 `$httpClient` 的 `node` 参数按域名所属策略组探测 (AI→ChatGPT 组 / 流媒体→国际媒体 / 社媒与检测站→策略选择), 缓存按组分开存。
+2. **Date 不再偏移时间戳**: 只改 `getTimezoneOffset`/`toString`/`Intl` 呈现, `Date.now()` 保持真实值, 不破坏签名与 token 过期判断。
+3. **MITM 白名单收紧 (防 App 断连)**: 移除有原生 App 的域名 (reddit/discord/linkedin/twitch/threads/poe/character), 仅保留纯网页/检测站 (midjourney/browserleaks/whoer/pixelscan/ippure/ipkk/ipip.la)。ChatGPT/Claude/Facebook/Instagram/X/YouTube/Netflix 等 App 多有证书锁定, **禁止加入 MITM**, 否则 App 直接无法使用。脚本正则保留全量, 仅在 MITM 命中的域名上触发。
+4. **移除有害桩**: WebRTC 简陋桩 (弄坏语音功能) 与 hardwareConcurrency/deviceMemory 固定值 (与 iPhone 不符, 本身即指纹) 已删除。
+5. **语言表扩充**: 8 国 → 20 国; 未知国家只改时区, 不硬套 en-US/USD。
