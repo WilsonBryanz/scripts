@@ -8,7 +8,7 @@ AI 服务域名规则集，Loon `.lsr` 规则订阅格式。订阅后绑定到�
 
 | 文件 | 作用 |
 |---|---|
-| `Ai.lsr` | AI 域名规则集（246 条规则（DOMAIN / DOMAIN-SUFFIX / IP-CIDR），无策略字段，由订阅绑定决定出口） |
+| `Ai.lsr` | AI 域名规则集（282 条规则（DOMAIN / DOMAIN-SUFFIX / IP-CIDR / QUIC 阻断），无策略字段，由订阅绑定决定出口） |
 
 ## 订阅地址
 
@@ -21,6 +21,10 @@ https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/AI/A
 ```
 https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ChatGPT.png
 ```
+
+## QUIC 精准阻断
+
+文件顶部含 36 条 `AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,域名)),REJECT-NO-DROP` 规则，覆盖 ChatGPT/OpenAI、Claude/Anthropic、Gemini/NotebookLM、Perplexity、Poe、Midjourney、Grok、Mistral、Cursor、Hugging Face、Character、Sora、Runway、Suno、ElevenLabs、OpenRouter、Groq、Cohere、Replicate、Windsurf、Devin、Manus、Dify、Copilot、AI Studio、Antigravity、Flow、Jules、Labs 等核心域名：仅拦截 UDP 443，强制回落 TCP，避免 QUIC 绕过分流与 DNS 一致性；不拦截 DNS（UDP 53）与其他 UDP 流量。
 
 ## 覆盖服务
 
