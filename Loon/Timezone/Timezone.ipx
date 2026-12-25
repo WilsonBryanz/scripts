@@ -1,11 +1,11 @@
 #!name=全端节点动态时区伪装 (国际白名单版)
-#!desc=对国际 AI、社媒及流媒体网页进行时区伪装，探针按策略组对齐出口。MITM 仅含纯网页/检测站，有原生 App 的域名不解密防断连。内置 QUIC 阻断。
+#!desc=对国际 AI、社媒及流媒体网页进行时区伪装，探针按策略组对齐出口。MITM 仅含纯网页/检测站，有原生 App 的域名不解密防断连。内置 QUIC 阻断。Level 14 增加 Canvas/WebGL/Audio/字体/DomRect 指纹噪声与 WebRTC 局域网 IP 过滤。
 #!icon=https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Timezone.png
 #!homepage=https://github.com/WilsonBryanz/scripts
 #!raw-url=https://raw.githubusercontent.com/WilsonBryanz/scripts/main/Loon/Timezone/Timezone.ipx
 #!author=WilsonBryanz
 #!loon_version=3.2.1(372)
-#!date=2026-12-25 18:50:00
+#!date=2026-12-25 23:30:00
 
 [Rule]
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-KEYWORD,google)),REJECT-NO-DROP
