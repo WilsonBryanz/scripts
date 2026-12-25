@@ -8,7 +8,7 @@ AI 服务域名规则集，Loon `.lsr` 规则订阅格式。订阅后绑定到�
 
 | 文件 | 作用 |
 |---|---|
-| `Ai.lsr` | AI 域名规则集（120 条 DOMAIN / DOMAIN-SUFFIX 规则，无策略字段，由订阅绑定决定出口） |
+| `Ai.lsr` | AI 域名规则集（246 条规则（DOMAIN / DOMAIN-SUFFIX / IP-CIDR），无策略字段，由订阅绑定决定出口） |
 
 ## 订阅地址
 
@@ -44,7 +44,7 @@ https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps
 
 ## 更新记录
 
-- 2026-12-26：增加插件式文件头（名称/作者/图标/版本日期/标签），新增本 README
+- 2026-12-26：增加插件式文件头（名称/作者/图标/版本日期/标签），新增本 README；对照 elianokk/ruleset AI Intl 合并 126 条国际 AI 规则（Claude 域名群、Google Antigravity/AI Studio/Flow/Jules、Runway/Suno/ElevenLabs、OpenRouter/Groq/Cohere、Sora、Windsurf/Devin 等，含 Anthropic 美国 IP 段 153.61.224.0/22、160.79.104.0/23）；国内 AI（混元/通义/文心/阶跃/智谱/Kimi/Qwen 等）与 Google 通用域名不合并，避免破坏现有分流
 - 2026-12-25：NotebookLM 段补充 `labstailwind.pa.googleapis.com`
 
 ---
