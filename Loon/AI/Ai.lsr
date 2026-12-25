@@ -111,8 +111,10 @@ DOMAIN-SUFFIX,atmeta.com
 DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,llama.com
 
-# > Microsoft Muse AI
+# > Meta Muse AI（网页主站/云端虚拟机/产物附件/后端 API）
 DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,metaaiusercontent.com
 DOMAIN,production.museai.com
 DOMAIN,connect.facebook.net
 DOMAIN,meta-ohttp-config-prod.fastly-edge.com
