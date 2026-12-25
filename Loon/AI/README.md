@@ -1,0 +1,52 @@
+# AI 服务分流规则（Loon）
+
+AI 服务域名规则集，Loon `.lsr` 规则订阅格式。订阅后绑定到你的 AI 策略组，ChatGPT、Claude、Gemini 等 AI 流量统一走该组节点。
+
+![icon](https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ChatGPT.png)
+
+## 文件说明
+
+| 文件 | 作用 |
+|---|---|
+| `Ai.lsr` | AI 域名规则集（120 条 DOMAIN / DOMAIN-SUFFIX 规则，无策略字段，由订阅绑定决定出口） |
+
+## 订阅地址
+
+```
+https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/AI/Ai.lsr
+```
+
+在 Loon「配置 → 规则订阅」中添加，策略选择你的 AI 策略组（如 ChatGPT 组）。订阅图标可在订阅设置中填 `img-url`：
+
+```
+https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ChatGPT.png
+```
+
+## 覆盖服务
+
+按文件内分段：
+
+- **通用基础设施**：auth0、cloudflare、statsig、arkoselabs、algolia 等 AI 服务共用的鉴权/风控/CDN 域名
+- **OpenAI / ChatGPT**
+- **Anthropic / Claude**
+- **Google AI**：Gemini、Bard、AI Studio
+- **NotebookLM**：含 `notebooklm-pa.googleapis.com`、`labstailwind.pa.googleapis.com` 等后端 API 域名（缺失会导致 NotebookLM 配额接口走错出口、页面不可用）
+- **Microsoft Copilot**、**Muse AI**（Meta）、**xAI / Grok**、**Mistral AI**
+- **Perplexity**、**Poe**、**Midjourney**、**Cursor**、**Dify**、**Manus**
+- **GitHub Copilot**、**JetBrains AI**、**Hugging Face**
+
+## 使用注意
+
+1. **本地规则优先于订阅**：本地若有宽泛规则（如 `DOMAIN-SUFFIX,googleapis.com` 指向其他策略组），会压过本订阅里的具体域名，导致 Gemini/NotebookLM 后端 API 走错出口。本地不要留这类宽泛后缀规则，或给关键域名加本地精确规则兜底。
+2. **DNS 与出口一致**：AI 域名建议用与 AI 策略组同地区的 DNS 解析（DoH 域名绑定到 AI 组 + `[Host]` 指定），避免解析地区与出口地区不一致触发风控。
+3. **节点地区**：ChatGPT/Claude/Gemini 对出口地区敏感，AI 策略组建议固定美国等支持地区的节点，不要用 url-test 自动切换到不支持地区。
+4. 本文件是规则订阅不是插件，文件头 `#!` 元信息为说明用途，Loon 订阅图标需在订阅设置里单独填 `img-url`。
+
+## 更新记录
+
+- 2026-12-26：增加插件式文件头（名称/作者/图标/版本日期/标签），新增本 README
+- 2026-12-25：NotebookLM 段补充 `labstailwind.pa.googleapis.com`
+
+---
+
+> 免责声明：本项目仅供学习与交流使用，请遵守当地法律法规，请勿用于非法用途。
