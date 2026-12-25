@@ -1,6 +1,13 @@
-# NAME: Ai Rules (Loon LSR 专版)
-# AUTHOR: SRE 优化重构
-# UPDATED: 2026-12-25
+#!name = AI 服务分流规则
+#!desc = ChatGPT/OpenAI、Claude、Gemini/NotebookLM 等 AI 服务域名规则集（Loon LSR 专版），订阅后绑定到 AI 策略组
+#!author = WilsonBryanz
+#!homepage = https://github.com/WilsonBryanz/scripts/tree/main/Loon/AI
+#!icon = https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ChatGPT.png
+#!raw-url = https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/AI/Ai.lsr
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-26
+#!tag = AI,ChatGPT,Claude,Gemini
+#!type = normal
 
 # > Ai general rules
 DOMAIN,api.statsig.com
