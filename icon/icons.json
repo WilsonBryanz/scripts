@@ -1,11 +1,7 @@
 {
  "name": "Wilson 图标库",
- "description": "合并 elianokk/ruleset 图标（1024 原图，同名以对方新图为准）与自有图标。版权属于原作者和商标持有人。",
+ "description": "合并 elianokk/ruleset 图标（1024 原图，同名以对方新图为准）与自有图标，同名只保留一条（优先 icon/apps）。版权属于原作者和商标持有人。",
  "icons": [
-  {
-   "name": ".gitkeep",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/.gitkeep"
-  },
   {
    "name": "1.1.1.1",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/1.1.1.1.png"
@@ -252,10 +248,6 @@
   },
   {
    "name": "Apple",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Apple.png"
-  },
-  {
-   "name": "Apple",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Apple.png"
   },
   {
@@ -404,10 +396,6 @@
   },
   {
    "name": "AppStore",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/AppStore.png"
-  },
-  {
-   "name": "AppStore",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/AppStore.png"
   },
   {
@@ -447,10 +435,6 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Auto.png"
   },
   {
-   "name": "aws",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/aws.png"
-  },
-  {
    "name": "Aws",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Aws.png"
   },
@@ -465,10 +449,6 @@
   {
    "name": "Baicizhan",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Baicizhan.png"
-  },
-  {
-   "name": "baidu",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/baidu.png"
   },
   {
    "name": "Baidu",
@@ -680,10 +660,6 @@
   },
   {
    "name": "box",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/box.png"
-  },
-  {
-   "name": "box",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/box.png"
   },
   {
@@ -727,8 +703,8 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/byg.jpeg"
   },
   {
-   "name": "CA",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/flag/CA.png"
+   "name": "Ca",
+   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Ca.png"
   },
   {
    "name": "CadetBlue",
@@ -928,15 +904,7 @@
   },
   {
    "name": "ChatGPT1",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ChatGPT/ChatGPT1.png"
-  },
-  {
-   "name": "ChatGPT1",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ChatGPT1.png"
-  },
-  {
-   "name": "ChatGPT2",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ChatGPT/ChatGPT2.png"
   },
   {
    "name": "ChatGPT2",
@@ -944,15 +912,7 @@
   },
   {
    "name": "ChatGPT3",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ChatGPT/ChatGPT3.png"
-  },
-  {
-   "name": "ChatGPT3",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ChatGPT3.png"
-  },
-  {
-   "name": "ChatGPT4",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ChatGPT/ChatGPT4.png"
   },
   {
    "name": "ChatGPT4",
@@ -960,15 +920,7 @@
   },
   {
    "name": "ChatGPT5",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ChatGPT/ChatGPT5.png"
-  },
-  {
-   "name": "ChatGPT5",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ChatGPT5.png"
-  },
-  {
-   "name": "ChatGPT6",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ChatGPT/ChatGPT6.png"
   },
   {
    "name": "ChatGPT6",
@@ -1099,20 +1051,12 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/CMedia.png"
   },
   {
-   "name": "cn",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Banner/cn.png"
-  },
-  {
    "name": "CN",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/flag/CN.png"
   },
   {
    "name": "CN_01",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/CN_01.png"
-  },
-  {
-   "name": "CN_01",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/flag/CN_01.png"
   },
   {
    "name": "CN_02",
@@ -1284,10 +1228,6 @@
   },
   {
    "name": "ddm",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ddm.png"
-  },
-  {
-   "name": "ddm",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ddm.png"
   },
   {
@@ -1400,10 +1340,6 @@
   },
   {
    "name": "dlam",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/dlam.png"
-  },
-  {
-   "name": "dlam",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/dlam.png"
   },
   {
@@ -1448,10 +1384,6 @@
   },
   {
    "name": "Duckduckgo",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Duckduckgo.png"
-  },
-  {
-   "name": "Duckduckgo",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Duckduckgo.png"
   },
   {
@@ -1472,15 +1404,7 @@
   },
   {
    "name": "ebay",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ebay.png"
-  },
-  {
-   "name": "ebay",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ebay.png"
-  },
-  {
-   "name": "ebay1",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ebay1.png"
   },
   {
    "name": "ebay1",
@@ -1759,8 +1683,8 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/LPL/FPX.png"
   },
   {
-   "name": "FR",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/flag/FR.png"
+   "name": "Fr",
+   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Fr.png"
   },
   {
    "name": "FreeEmby",
@@ -1789,10 +1713,6 @@
   {
    "name": "Game_03",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Game_03.png"
-  },
-  {
-   "name": "gaode",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/gaode.png"
   },
   {
    "name": "gaode",
@@ -1829,10 +1749,6 @@
   {
    "name": "GiffGaff",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/GiffGaff.jpeg"
-  },
-  {
-   "name": "github",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/github.png"
   },
   {
    "name": "github",
@@ -1924,15 +1840,7 @@
   },
   {
    "name": "gitlab1",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/gitlab1.png"
-  },
-  {
-   "name": "gitlab1",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/gitlab1.png"
-  },
-  {
-   "name": "gitlab2",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/gitlab2.png"
   },
   {
    "name": "gitlab2",
@@ -1945,10 +1853,6 @@
   {
    "name": "Gmae",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Gmae.png"
-  },
-  {
-   "name": "gmail",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/gmail.png"
   },
   {
    "name": "gmail",
@@ -2092,10 +1996,6 @@
   },
   {
    "name": "GV",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/GV.PNG"
-  },
-  {
-   "name": "GV",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/GV.PNG"
   },
   {
@@ -2175,8 +2075,8 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Hitokoto.png"
   },
   {
-   "name": "hk",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Banner/hk.png"
+   "name": "HK",
+   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/HK.png"
   },
   {
    "name": "HK_01",
@@ -2264,10 +2164,6 @@
   },
   {
    "name": "iCloud",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/iCloud.png"
-  },
-  {
-   "name": "iCloud",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/iCloud.png"
   },
   {
@@ -2309,10 +2205,6 @@
   {
    "name": "iMovie",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/iMovie.png"
-  },
-  {
-   "name": "in",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Banner/in.png"
   },
   {
    "name": "IN",
@@ -2399,20 +2291,12 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/iRingo.png"
   },
   {
-   "name": "it",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Banner/it.png"
-  },
-  {
    "name": "IT",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/flag/IT.png"
   },
   {
    "name": "Japan",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/flag/Japan.png"
-  },
-  {
-   "name": "JD",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/JD.png"
   },
   {
    "name": "JD",
@@ -2455,8 +2339,8 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/JingFuGong.png"
   },
   {
-   "name": "jp",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Banner/jp.png"
+   "name": "JP",
+   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/JP.png"
   },
   {
    "name": "JP_01",
@@ -2816,15 +2700,7 @@
   },
   {
    "name": "Loon_10",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Loon/Loon_10.png"
-  },
-  {
-   "name": "Loon_10",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Loon_10.png"
-  },
-  {
-   "name": "Loon_11",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Loon/Loon_11.png"
   },
   {
    "name": "Loon_11",
@@ -3081,10 +2957,6 @@
   {
    "name": "MiaoJian",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/MiaoJian.png"
-  },
-  {
-   "name": "microsoft",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/microsoft.png"
   },
   {
    "name": "Microsoft",
@@ -3432,15 +3304,7 @@
   },
   {
    "name": "notion1",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/notion1.png"
-  },
-  {
-   "name": "notion1",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/notion1.png"
-  },
-  {
-   "name": "notion2",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/notion2.png"
   },
   {
    "name": "notion2",
@@ -3547,10 +3411,6 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/One%20Moment%20Album.png"
   },
   {
-   "name": "onedrive",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/onedrive.png"
-  },
-  {
    "name": "OneDrive",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/OneDrive.png"
   },
@@ -3585,10 +3445,6 @@
   {
    "name": "Orange1",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Orange1.png"
-  },
-  {
-   "name": "outlook",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/outlook.png"
   },
   {
    "name": "outlook",
@@ -3736,10 +3592,6 @@
   },
   {
    "name": "Plex",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Plex.png"
-  },
-  {
-   "name": "Plex",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Plex.png"
   },
   {
@@ -3864,10 +3716,6 @@
   },
   {
    "name": "qidian",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/qidian.png"
-  },
-  {
-   "name": "qidian",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/qidian.png"
   },
   {
@@ -3940,19 +3788,7 @@
   },
   {
    "name": "Quantumult_X",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Quantumult_X.png"
-  },
-  {
-   "name": "Quantumult_X",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/QX/Quantumult_X.png"
-  },
-  {
-   "name": "Quantumult_X",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Quantumult_X.png"
-  },
-  {
-   "name": "Quantumult_X_1",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/QX/Quantumult_X_1.png"
   },
   {
    "name": "Quantumult_X_1",
@@ -3960,15 +3796,7 @@
   },
   {
    "name": "Quantumult_X_2",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/QX/Quantumult_X_2.png"
-  },
-  {
-   "name": "Quantumult_X_2",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Quantumult_X_2.png"
-  },
-  {
-   "name": "Quantumult_X_3",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/QX/Quantumult_X_3.png"
   },
   {
    "name": "Quantumult_X_3",
@@ -3976,15 +3804,7 @@
   },
   {
    "name": "Quantumult_X_4",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/QX/Quantumult_X_4.png"
-  },
-  {
-   "name": "Quantumult_X_4",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Quantumult_X_4.png"
-  },
-  {
-   "name": "Quantumult_X_5",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/QX/Quantumult_X_5.png"
   },
   {
    "name": "Quantumult_X_5",
@@ -3992,15 +3812,7 @@
   },
   {
    "name": "Quantumult_X_6",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/QX/Quantumult_X_6.png"
-  },
-  {
-   "name": "Quantumult_X_6",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Quantumult_X_6.png"
-  },
-  {
-   "name": "Quantumult_X_7",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/QX/Quantumult_X_7.png"
   },
   {
    "name": "Quantumult_X_7",
@@ -4065,14 +3877,6 @@
   {
    "name": "ReadIt",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ReadIt.png"
-  },
-  {
-   "name": "README",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/ChatGPT/README.md"
-  },
-  {
-   "name": "README",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Loon/README.md"
   },
   {
    "name": "README",
@@ -4164,10 +3968,6 @@
   },
   {
    "name": "Safari",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Safari.png"
-  },
-  {
-   "name": "Safari",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Safari.png"
   },
   {
@@ -4227,8 +4027,8 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Session%20Studio.png"
   },
   {
-   "name": "sg",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Banner/sg.png"
+   "name": "SG",
+   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/SG.png"
   },
   {
    "name": "SG_01",
@@ -4296,10 +4096,6 @@
   },
   {
    "name": "shoubing",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/shoubing.png"
-  },
-  {
-   "name": "shoubing",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/shoubing.png"
   },
   {
@@ -4357,10 +4153,6 @@
   {
    "name": "SlateGray",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/SlateGray.png"
-  },
-  {
-   "name": "smbc",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/smbc.png"
   },
   {
    "name": "smbc",
@@ -4472,15 +4264,7 @@
   },
   {
    "name": "stash1",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/stash1.png"
-  },
-  {
-   "name": "stash1",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/stash1.png"
-  },
-  {
-   "name": "stash2",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/stash2.png"
   },
   {
    "name": "stash2",
@@ -4541,10 +4325,6 @@
   {
    "name": "Substack",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Substack.png"
-  },
-  {
-   "name": "substore",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/substore.png"
   },
   {
    "name": "SubStore",
@@ -4800,10 +4580,6 @@
   },
   {
    "name": "tianyiyunpan",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/tianyiyunpan.png"
-  },
-  {
-   "name": "tianyiyunpan",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/tianyiyunpan.png"
   },
   {
@@ -4817,10 +4593,6 @@
   {
    "name": "Tieba",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Tieba.png"
-  },
-  {
-   "name": "TikTok",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/TikTok.png"
   },
   {
    "name": "TikTok",
@@ -4868,19 +4640,11 @@
   },
   {
    "name": "TikTok_1",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/TikTok_1.png"
-  },
-  {
-   "name": "TikTok_1",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/TikTok_1.png"
   },
   {
    "name": "Tiktok_10",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Tiktok_10.png"
-  },
-  {
-   "name": "TikTok_2",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/TikTok_2.png"
   },
   {
    "name": "TikTok_2",
@@ -5024,10 +4788,6 @@
   },
   {
    "name": "txvideo",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/txvideo.png"
-  },
-  {
-   "name": "txvideo",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/txvideo.png"
   },
   {
@@ -5044,7 +4804,7 @@
   },
   {
    "name": "UK",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/flag/UK.png"
+   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/UK.png"
   },
   {
    "name": "UP",
@@ -5053,10 +4813,6 @@
   {
    "name": "UrlTest",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/UrlTest.png"
-  },
-  {
-   "name": "us",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Banner/us.png"
   },
   {
    "name": "US",
@@ -5143,8 +4899,8 @@
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/Viva%20Engage.png"
   },
   {
-   "name": "vn",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/Banner/vn.png"
+   "name": "VN",
+   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/VN.png"
   },
   {
    "name": "VooV Meeting",
@@ -5212,10 +4968,6 @@
   },
   {
    "name": "wechat",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/wechat.png"
-  },
-  {
-   "name": "wechat",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/wechat.png"
   },
   {
@@ -5241,10 +4993,6 @@
   {
    "name": "WeGame Mobile",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/WeGame%20Mobile.png"
-  },
-  {
-   "name": "weibo",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/weibo.png"
   },
   {
    "name": "weibo",
@@ -5504,10 +5252,6 @@
   },
   {
    "name": "wk",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/wk.png"
-  },
-  {
-   "name": "wk",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/wk.png"
   },
   {
@@ -5548,19 +5292,11 @@
   },
   {
    "name": "X",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/X.png"
-  },
-  {
-   "name": "X",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/X.png"
   },
   {
    "name": "X Browser",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/X%20Browser.png"
-  },
-  {
-   "name": "xbox",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/xbox.png"
   },
   {
    "name": "xbox",
@@ -5589,10 +5325,6 @@
   {
    "name": "xianyu_02",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/xianyu_02.png"
-  },
-  {
-   "name": "xiaohongshu",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/xiaohongshu.png"
   },
   {
    "name": "xiaohongshu",
@@ -5700,15 +5432,7 @@
   },
   {
    "name": "yanhua",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/yanhua.png"
-  },
-  {
-   "name": "yanhua",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/yanhua.png"
-  },
-  {
-   "name": "yanhua1",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/yanhua1.png"
   },
   {
    "name": "yanhua1",
@@ -5833,10 +5557,6 @@
   {
    "name": "zhangjun",
    "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/author/zhangjun.png"
-  },
-  {
-   "name": "zhihu",
-   "url": "https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/zhihu.png"
   },
   {
    "name": "zhihu",
