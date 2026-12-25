@@ -6,7 +6,8 @@ TikTok 免拔卡分流插件：官方版 TikTok + 支持 TikTok 的节点 IP 即
 
 | 文件 | 作用 |
 |---|---|
-| `TikTok.ipx` | Loon 插件：分流规则 + QUIC 阻断（换区脚本与 MITM 默认注释，见下） |
+| `TikTok.ipx` | Loon 主插件：分流规则 + QUIC 阻断，无 MITM，官方版直接可用 |
+| `TikTok_Switcher.ipx` | 伴随插件：换区脚本 + MITM，在 Loon 插件列表里开关，仅第三方/解密 IPA 版开启 |
 | `TikTok_Switcher.js` | 节点联动换区脚本（需 MITM，官方版不可用，见下） |
 
 ## 安装
@@ -29,7 +30,18 @@ https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikT
 
 本地配置中如已有 `tiktok.com` / `tiktokcdn.com` / `tiktokv.com` 的后缀规则，本地规则优先于插件，不冲突，插件补齐其余域名。
 
-## 换区脚本 TikTok_Switcher.js（默认关闭）
+## 换区伴随插件 TikTok_Switcher.ipx（默认不启用）
+
+换区功能拆成独立伴随插件，在 Loon 里开关，不用改文件：
+
+1. 在 Loon 插件中添加 `https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikTok/TikTok_Switcher.ipx`
+2. **官方版 TikTok：不要启用这个插件**（或保持停用），只用主插件分流
+3. **第三方 TikTok / 解密 IPA（去 SSL Pinning）版：启用伴随插件**，并在插件参数里打开「换区脚本」开关
+4. 切回官方版时，先停用伴随插件再打开 TikTok
+
+为什么拆插件而不是一个开关：Loon 的插件参数（Argument switch）只能控制脚本启停，控制不了 `[Mitm] hostname`——hostname 写进插件就无条件解密，官方版照样断连。把脚本和 MITM 放进伴随插件，插件本身的启用/停用就是完整开关。
+
+### 换区脚本 TikTok_Switcher.js
 
 脚本读取 TikTok 策略组当前选中的落地节点（支持嵌套策略组追踪），按节点名识别地区（美/日/台/韩/英欧，默认新加坡），改写请求 URL 中的 `region`、`mcc_mnc`、`timezone_name` 参数，实现节点与 App 地区联动。
 
@@ -37,7 +49,7 @@ https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikT
 
 - 脚本是 `http-request` 类型，必须 MITM 解密 `*.tiktokv.com`、`*.byteoversea.com`、`*.tik-tokapi.com` 才能改写 URL。
 - 官方版 TikTok 有 SSL Pinning：实测开启后 `api-h2.tiktokv.com` 请求全部 `mitm_failed` / `canceled` 重试，App 断连，脚本无法执行。
-- 因此插件中脚本行与 `[Mitm] hostname` 行**保持注释**，这是官方版的唯一正确状态。仅去 SSL Pinning 的修改版 TikTok 才能取消注释启用。
+- 因此脚本与 MITM 已从主插件拆出到伴随插件 `TikTok_Switcher.ipx`，官方版不启用伴随插件即不受影响；仅去 SSL Pinning 的第三方/解密 IPA 版才启用。
 - 脚本只改 URL 参数，不改请求头/请求体；节点名靠关键词匹配（美/日/台/韩/英/欧及城市名），纯编号命名的节点会落到默认新加坡区。
 
 ## 地区切换
@@ -59,8 +71,8 @@ https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikT
 **Q3：会影响国内抖音吗？**
 插件只含海外域名，抖音域名不在内；若抖音异常，给 `douyin.com` 等加 DIRECT 规则即可。注意 ASN 兜底规则可能带入字节系 IP 流量，见规则结构第 5 点。
 
-**Q4：为什么插件名写着「MitM 版」？**
-历史命名。当前实际运行方式是无 MITM 分流，脚本与 MITM 均为注释状态。
+**Q4：换区脚本怎么开关？**
+启用/停用伴随插件 `TikTok_Switcher.ipx`，并在插件参数里打开「换区脚本」开关。官方版保持停用。
 
 ---
 

@@ -1,5 +1,5 @@
-#!name=TikTok 终极路由与动态换区 (MitM 版)
-#!desc=集成 QUIC 阻断、全量纯净分流及节点联动换区脚本（仅限去 SSL Pinning 版使用）。请将下方 PROXY 绑定到 TikTok 策略组。
+#!name=TikTok 终极路由分流
+#!desc=集成 QUIC 阻断与全量纯净分流，无 MITM，官方版 TikTok 直接可用。请将 PROXY 绑定到 TikTok 策略组。节点联动换区见同目录 TikTok_Switcher.ipx 伴随插件（仅第三方/解密 IPA 版开启）。
 #!icon=https://raw.githubusercontent.com/chxm1023/Script_X/main/icon/TikTok.png
 #!raw-url=https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikTok/TikTok.ipx
 #!author=WilsonBryanz
@@ -92,10 +92,3 @@ DOMAIN-KEYWORD,tiktokcdn-,PROXY
 DOMAIN-KEYWORD,ttcdn-tos,PROXY
 IP-ASN,11983,PROXY,no-resolve
 IP-ASN,138699,PROXY,no-resolve
-
-[Script]
-# 👇--- TikTok 节点联动动态换区 (支持 新、美、日、台、韩、英、欧 自动切换) ---
-# http-request ^https?:\/\/(.+\.)?(tiktokv(\.us|\.eu)?|byteoversea|tik-tokapi)\.com\/.+ script-path=https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikTok/TikTok_Switcher.js, requires-body=false, tag=TikTok换区
-
-[Mitm]
-# hostname = *.tiktokv.com, *.tiktokv.us, *.tiktokv.eu, *.byteoversea.com, *.tik-tokapi.com

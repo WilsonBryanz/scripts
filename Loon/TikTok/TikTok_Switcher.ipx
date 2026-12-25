@@ -1,0 +1,14 @@
+#!name=TikTok 节点联动换区 (伴随插件)
+#!desc=根据 TikTok 策略组当前节点自动改写 region/mcc_mnc/timezone 参数。需要 MITM 解密，仅适用于第三方 TikTok 或解密 IPA（去 SSL Pinning）版本；官方版开启会导致断连。开关方式：在 Loon 插件列表中启用/停用本插件。需配合 TikTok.ipx 主分流插件使用。
+#!icon=https://raw.githubusercontent.com/chxm1023/Script_X/main/icon/TikTok.png
+#!raw-url=https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikTok/TikTok_Switcher.ipx
+#!author=WilsonBryanz
+
+[Argument]
+switcher = switch,false,type=boolean,tag=换区脚本,desc=开启后按 TikTok 策略组节点改写地区参数。仅第三方/解密 IPA 版可用，官方版请保持关闭并停用本插件。
+
+[Script]
+http-request ^https?:\/\/(.+\.)?(tiktokv(\.us|\.eu)?|byteoversea|tik-tokapi)\.com\/.+ script-path=https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikTok/TikTok_Switcher.js, requires-body=false, tag=TikTok换区, enable={switcher}
+
+[Mitm]
+hostname = *.tiktokv.com, *.tiktokv.us, *.tiktokv.eu, *.byteoversea.com, *.tik-tokapi.com
