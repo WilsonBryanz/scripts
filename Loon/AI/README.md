@@ -1,5 +1,14 @@
 # AI 服务分流规则（Loon）
 
+## 📲 快速安装
+
+* **Loon 一键订阅**：[点击直接导入 Loon](https://www.nsloon.com/openloon/import?rule=https%3A%2F%2Fraw.githubusercontent.com%2FWilsonBryanz%2Fscripts%2Frefs%2Fheads%2Fmain%2FLoon%2FAI%2FAi.lsr)
+* **规则订阅链接**（点击代码块右上角图标一键复制）：
+
+```text
+https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/AI/Ai.lsr
+```
+
 AI 服务域名规则集，Loon `.lsr` 规则订阅格式。订阅后绑定到你的 AI 策略组，ChatGPT、Claude、Gemini 等 AI 流量统一走该组节点。
 
 ![icon](https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/ChatGPT.png)

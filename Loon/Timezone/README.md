@@ -1,4 +1,14 @@
 #  Timezone
+
+## 📲 快速安装
+
+* **Loon 一键安装**：[点击直接导入 Loon](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FWilsonBryanz%2Fscripts%2Frefs%2Fheads%2Fmain%2FLoon%2FTimezone%2FTimezone.ipx)
+* **插件订阅链接**（点击代码块右上角图标一键复制）：
+
+```text
+https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Timezone/Timezone.ipx
+```
+
 # 🛡️ Loon 防指纹与环境伪装系统
 
 > **版本:** Level 13 (策略组对齐版, 2026-12-25)  

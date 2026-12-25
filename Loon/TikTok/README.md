@@ -1,5 +1,21 @@
 # TikTok 分流与换区（Loon）
 
+## 📲 快速安装
+
+* **Loon 一键安装（主插件）**：[点击直接导入 Loon](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FWilsonBryanz%2Fscripts%2Frefs%2Fheads%2Fmain%2FLoon%2FTikTok%2FTikTok.ipx)
+* **插件订阅链接（主插件）**（点击代码块右上角图标一键复制）：
+
+```text
+https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikTok/TikTok.ipx
+```
+
+* **Loon 一键安装（换区伴随插件）**：[点击直接导入 Loon](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FWilsonBryanz%2Fscripts%2Frefs%2Fheads%2Fmain%2FLoon%2FTikTok%2FTikTok_Switcher.ipx)
+* **插件订阅链接（换区伴随插件）**（点击代码块右上角图标一键复制）：
+
+```text
+https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/TikTok/TikTok_Switcher.ipx
+```
+
 TikTok 免拔卡分流插件：官方版 TikTok + 支持 TikTok 的节点 IP 即可使用，**不需要 MITM 解密**。地区内容取决于节点 IP 所在国家/地区，切换策略组节点即切换地区。
 
 ## 文件说明

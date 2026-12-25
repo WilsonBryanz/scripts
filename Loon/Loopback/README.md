@@ -1,5 +1,14 @@
 # 本机开发服务回环（dev-loopback）
 
+## 📲 快速安装
+
+* **Loon 一键安装**：[点击直接导入 Loon](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FWilsonBryanz%2Fscripts%2Frefs%2Fheads%2Fmain%2FLoon%2FLoopback%2Fdev-loopback.lpx)
+* **插件订阅链接**（点击代码块右上角图标一键复制）：
+
+```text
+https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Loopback/dev-loopback.lpx
+```
+
 通过 Loon 的 `include-tun` + `[IP Rewrite] reflect`，让发往 `10.7.0.1` 的流量反射回本机系统服务，替代 LocalDevVPN，供 iPadn / SideStore 等本机安装工具使用。
 
 ## 文件
