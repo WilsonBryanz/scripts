@@ -9,7 +9,7 @@
 #!tag = AI,ChatGPT,Claude,Gemini
 #!type = normal
 
-# > QUIC block (UDP 443 only, force TCP fallback, DNS unaffected)
+# > QUIC 精准阻断（仅拦截 UDP 443 强制回落 TCP，不伤 DNS）
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,chatgpt.com)),REJECT-NO-DROP
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,openai.com)),REJECT-NO-DROP
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,oaistatic.com)),REJECT-NO-DROP
@@ -47,7 +47,7 @@ AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,flow.google)),REJECT-NO-DROP
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,jules.google)),REJECT-NO-DROP
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,labs.google)),REJECT-NO-DROP
 
-# > Ai general rules
+# > AI 通用基础设施（鉴权/风控/CDN）
 DOMAIN,api.statsig.com
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,static.cloudflareinsights.com
@@ -67,24 +67,24 @@ DOMAIN-SUFFIX,wp.com
 DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,stripe.com
   
-# > Anthropic/Claude
+# > Anthropic / Claude
 DOMAIN,cdn.usefathom.com
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,claudeusercontent.com
 
-# > Cursor
+# > Cursor 编程助手
 DOMAIN-SUFFIX,cursor.sh
 DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,cursorvm.com
 
-# > Dify AI
+# > Dify AI 平台
 DOMAIN-SUFFIX,dify.ai
 
-# > Google AI (Gemini/Bard/AI Studio)
+# > Google AI（Gemini / Bard / AI Studio）
 DOMAIN,ai.google.dev
 DOMAIN,makersuite.google.com
 DOMAIN-SUFFIX,gemini.google.com
@@ -104,14 +104,14 @@ DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 # > JetBrains AI
 DOMAIN-SUFFIX,grazie.ai
   
-# > Meta
+# > Meta AI
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,atmeta.com
 DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,llama.com
 
-# > Muse AI
+# > Microsoft Muse AI
 DOMAIN-SUFFIX,muse.ai
 DOMAIN,production.museai.com
 DOMAIN,connect.facebook.net
@@ -120,7 +120,7 @@ DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
 DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,fbcdn.net
 
-# > Notebooklm
+# > NotebookLM
 # Gemini 核心域名
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,bard.google.com
@@ -175,10 +175,10 @@ DOMAIN-SUFFIX,api.microsoftapp.net
 DOMAIN-SUFFIX,bing-shopping.microsoft-falcon.io
 DOMAIN-SUFFIX,edgeservices.bing.com
 
-# > Midjourney
+# > Midjourney 绘图
 DOMAIN-SUFFIX,midjourney.com
 
-# > OpenAI/ChatGPT
+# > OpenAI / ChatGPT
 DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,production-openaicom-storage.azureedge.net
@@ -191,37 +191,37 @@ DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,azureedge.net
 DOMAIN-SUFFIX,imgix.net
 
-# > Perplexity
+# > Perplexity 搜索
 DOMAIN,pplx-res.cloudinary.com
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,pplx.ai
 DOMAIN-SUFFIX,perplexity.com
 
-# > Poe
+# > Poe 聊天平台
 DOMAIN-SUFFIX,poe.com
 DOMAIN-SUFFIX,poecdn.net
 
-# > xAI/Grok
+# > xAI / Grok
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,grok.com
   
 # > Mistral AI
 DOMAIN-SUFFIX,mistral.ai
 
-# > Hugging Face
+# > Hugging Face 模型平台
 DOMAIN-SUFFIX,huggingface.co
 DOMAIN-SUFFIX,hf.co
 DOMAIN-SUFFIX,hf.space
 
-# > Manus
+# > Manus 智能体
 DOMAIN-SUFFIX,manus.im
 DOMAIN-SUFFIX,manuscdn.com
 
-# > GitHub Copilot
+# > GitHub Copilot 编程助手
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-KEYWORD,copilot
 
-# > International AI supplement (merged from elianokk/ruleset AI Intl, 2026-12-26; domestic AI and general Google/Apple domains excluded)
+# > 国际 AI 补充规则（2026-12-26 对照 elianokk/ruleset AI Intl 合并；已剔除国内 AI 与 Google/Apple 通用域名）
 DOMAIN,ai.google
 DOMAIN,aicode.clients.google.com
 DOMAIN,alkalicore-pa.clients.google.com
