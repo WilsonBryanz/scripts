@@ -18,6 +18,7 @@ https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unic
 - `Unicom.lpx` — Loon 插件（规则 + Rewrite + 脚本 + MITM）
 - `unicom-ad-clean.js` — 去广告净化 + App 内设置面板
 - `unicom_sign.js` — 每日多账号签到（cron 08:15）
+- `unicom-component.js` — 组件服务 Cookie 抓取（原 ByteValley ChinaUnicom，抓含 ecs_token 的 Cookie 存 `ComponentService.ChinaUnicom.Settings.Cookie`）
 
 ## 说明
 

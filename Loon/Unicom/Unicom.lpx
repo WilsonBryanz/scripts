@@ -1,5 +1,5 @@
 #!name = 中国联通 · 净化与签到
-#!desc = 中国联通 App 去广告净化 + 每日多账号自动签到，内置净化开关与签到账号管理面板（Loon 专用版，由 Surge 模块转换）
+#!desc = 中国联通 App 去广告净化 + 每日多账号自动签到，内置净化开关与签到账号管理面板；含组件服务 Cookie 抓取（ByteValley）（Loon 专用版，由 Surge 模块转换）
 #!author = Tag36[https://github.com/Tag36]
 #!homepage = https://github.com/WilsonBryanz/scripts/tree/main/Loon/Unicom
 #!icon = https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/icon/apps/CUCC.png
@@ -36,6 +36,8 @@ response if ${url} ~= /^https:\/\/(img\.client\.10010\.com\/(homejingxuan12|myin
 request if ${url} ~= /^https:\/\/img\.client\.10010\.com\/unicompure\/(save|reset|clear_sign)(\?|$)/i then script("https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unicom/unicom-ad-clean.js", {${EnableSign}, ${SignCapture}, ${HideNearbyTab}, ${HideHomeTabs}, ${HideHomeFeed}, ${HideReminder}, ${HideMyDevice}, ${HideMyPoints}, ${HideMyWallet}, ${HideMyGrid}}) with tag="Unicom-Pure-Settings", timeout=10, requires_body=true
 request if ${url} ~= /^https:\/\/(loginxx\.10010\.com\/mobileService\/onLine\.htm|act\.10010\.com\/SigninApp\/convert\/getTelephone|activity\.10010\.com\/sixPalaceGridTurntableLottery\/signin\/(getIntegral|getContinuous))(\?|$)/i then script("https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unicom/unicom_sign.js", {${EnableSign}, ${SignCapture}}) with tag="Unicom-Sign-Capture", timeout=15, requires_body=true
 cron "15 8 * * *" then script("https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unicom/unicom_sign.js", {${EnableSign}, ${SignCapture}}) with tag="Unicom-Sign-Task", timeout=120
+
+request if ${url} ~= /^https:\/\/m\.client\.10010\.com(?::443)?\/tag-service\/v1\/tag\/dyeTag(?:\?|$)/i then script("https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unicom/unicom-component.js") with tag="联通组件 Cookie", timeout=60
 
 [Mitm]
 hostname = m.client.10010.com, img.client.10010.com, activity.10010.com, act.10010.com, loginxx.10010.com
