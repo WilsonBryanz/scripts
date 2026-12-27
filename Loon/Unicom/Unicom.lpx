@@ -20,6 +20,7 @@ HideMyPoints = switch,true,tag="隐藏「我的」页「到期积分」卡片"
 HideMyWallet = switch,true,tag="隐藏「我的」页「我的钱包」卡片"
 HideMyGrid = switch,true,tag="隐藏「我的」页底部两排推广图标"
 
+EnableFlow = switch,true,tag="联通余量定时查询开关（true 开启，false 关闭；关闭后仍可访问 10010v4.com 手动查询）"
 cron = input,"*/5 * * * *",tag="联通余量定时参数",desc="符合 CRON 表达式的参数"
 
 [Rule]
@@ -42,7 +43,7 @@ cron "15 8 * * *" then script("https://raw.githubusercontent.com/WilsonBryanz/sc
 request if ${url} ~= /^https:\/\/m\.client\.10010\.com(?::443)?\/tag-service\/v1\/tag\/dyeTag(?:\?|$)/i then script("https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unicom/unicom-component.js") with tag="联通组件 Cookie", timeout=60
 
 response if ${url} ~= /^https?:\/\/(m\.client|loginxhm|loginxx)\.10010\.com\/mobileService\/onLine\.htm/i then script("https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unicom/unicom-flow-capture.js") with tag="联通余量抓取", timeout=120, requires_body=true
-cron ${cron} then script("https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unicom/unicom-flow.js") with tag="联通余量定时", timeout=120
+cron ${cron} then script("https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unicom/unicom-flow.js") with tag="联通余量定时", timeout=120, enable=${EnableFlow}
 request if ${url} ~= /^https?:\/\/10010v4\.com/i then script("https://raw.githubusercontent.com/WilsonBryanz/scripts/refs/heads/main/Loon/Unicom/unicom-flow.js") with tag="联通余量查询", timeout=120
 
 [Mitm]
