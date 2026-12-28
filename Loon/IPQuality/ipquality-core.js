@@ -7,14 +7,14 @@
  * @Reference: @Roddy-D <https://github.com/Roddy-D/Loon_plugins>
  * @Reference: @xykt <https://github.com/xykt/IPQuality>
  * @Channel: Telegram 频道 https://t.me/mayihei
- * @Updated: 2026-07-22
+ * @Updated: 2026-12-28
  *
  * ===== Loon =====
  * [Script]
  * generic script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/testing/loon/ipquality/ipquality.js?ver=r32, tag=节点 IP 质量检测, timeout=50, img-url=shield.lefthalf.filled.system, enable=true
  */
 
-const SCRIPT_VERSION = "2026-07-22.r32";
+const SCRIPT_VERSION = "2026-12-28.r33";
 const IPPURE_URL = "https://my.ippure.com/v1/info";
 const IPIFY_URL = "https://api4.ipify.org?format=json";
 const IPAPI_URL = "https://api.ipapi.is/";
