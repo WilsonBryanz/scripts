@@ -785,10 +785,8 @@ async function requestIppure() {
             if (!normalizeIPAddress(value && value.ip)) {
                 throw new Error("未返回可核验的出口 IP");
             }
-            const fraudScore = numberOrNull(value.fraudScore);
-            if (fraudScore === null || fraudScore < 0 || fraudScore > 100) {
-                throw new Error("风险评分无效");
-            }
+            // my.ippure.com/v1/info 只返回出口 IP 与地理/ASN 信息，不提供
+            // fraudScore 等风险字段；不要把评分当作必填，否则恒失败。
             return value;
         } catch (error) {
             lastError = error;
@@ -1311,7 +1309,7 @@ function buildBasic(ip, data) {
             countryName: cleanValue(ippure.country),
             registeredCode: "",
             registeredName: "",
-            cityParts: uniqueValues([ippure.city]),
+            cityParts: uniqueValues([ippure.region, ippure.city]),
             asn: cleanASN(ippure.asn),
             organization: cleanValue(ippure.asOrganization),
             latitude: numberOrNull(ippure.latitude),
@@ -1455,7 +1453,9 @@ function buildRisks(data) {
     }
 
     return [
-        ippureRisk,
+        // IPPure 接口不提供风险评分；仅当未来返回 fraudScore 时才展示该行，
+        // 避免长期挂一条「不可用」误导为检测失败。
+        ...(ippureRisk.available ? [ippureRisk] : []),
         ipapiMatch && Number.isFinite(ipapiRatio)
             ? {
                 name: "ipapi",
